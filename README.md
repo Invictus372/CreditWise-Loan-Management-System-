@@ -8,7 +8,7 @@ The project is implemented in a Google Colab/Jupyter Notebook using Python. It c
 
 ```text
 CreditWise/
-├── CreditWise (3).ipynb
+├── CreditWise.ipynb
 ├── loan_approval_data.csv
 └── README.md
 ```
