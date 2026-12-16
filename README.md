@@ -1,55 +1,120 @@
-# CreditWise Loan Management System
+# CreditWise: Loan Approval Prediction
 
-## Overview
-CreditWise is a machine-learning classification project that explores whether a loan application is likely to be approved. It uses applicant, financial, employment, and loan-related attributes to predict the `Loan_Approved` target.
+CreditWise is a machine learning classification project that explores whether a loan application is likely to be approved based on applicant, financial, and loan-related information.
 
-## Project Workflow
-1. Load and inspect the loan application dataset using Pandas.
-2. Check missing values and impute numerical columns using the mean and categorical columns using the most frequent value.
-3. Perform exploratory data analysis (EDA) with Matplotlib and Seaborn.
-4. Remove the `Applicant_ID` column.
-5. Encode categorical features using Label Encoding and One-Hot Encoding.
-6. Examine feature correlations with the target.
-7. Split the data into training and testing sets (80:20).
-8. Scale features using `StandardScaler`.
-9. Train and evaluate three classification models.
+The project is implemented in a Google Colab/Jupyter Notebook using Python. It covers data cleaning, exploratory data analysis, categorical encoding, feature scaling, model training, and evaluation.
 
-## Models
-- Logistic Regression
-- K-Nearest Neighbors (KNN, `n_neighbors=5`)
-- Gaussian Naive Bayes
+## Project Structure
 
-## Evaluation
-The notebook reports precision and recall on the test set. The saved notebook outputs show:
+```text
+CreditWise/
+├── CreditWise (3).ipynb
+├── loan_approval_data.csv
+└── README.md
+```
 
-| Model | Precision | Recall |
-|---|---:|---:|
-| Logistic Regression | 0.7833 | 0.7705 |
-| K-Nearest Neighbors | 0.6275 | 0.5246 |
-| Gaussian Naive Bayes | 0.8036 | 0.7377 |
+Keep `loan_approval_data.csv` in the same directory as the notebook. The updated notebook loads it directly from the project root:
 
-These are the metrics recorded in the uploaded notebook. Results may change if the dataset or preprocessing workflow changes.
+```python
+df = pd.read_csv("loan_approval_data.csv")
+```
 
 ## Dataset
-The notebook expects a CSV file named:
 
-`loan_approval_data.csv`
+The notebook works with a loan approval dataset containing applicant and loan attributes, including:
 
-**The dataset is intentionally not included in this repository.** Obtain the dataset separately and place it in the same directory as `CreditWise.ipynb`, or update the file path in the notebook.
+- Applicant income and co-applicant income
+- Age and number of dependents
+- Credit score and existing loans
+- Debt-to-income (DTI) ratio
+- Savings and collateral value
+- Loan amount and loan term
+- Employment status, marital status, education level, gender, and employer category
+- Loan purpose and property area
+
+`Loan_Approved` is the target variable. Rows with a missing target value are removed before preprocessing.
+
+## Project Workflow
+
+1. **Load the data** using Pandas.
+2. **Clean the data**
+   - Remove records where `Loan_Approved` is missing.
+   - Fill missing numerical values using the mean.
+   - Fill missing categorical values using the most frequent value.
+3. **Exploratory data analysis**
+   - Inspect the loan approval class distribution.
+   - Examine gender distribution.
+   - Use box plots to explore income, loan term, credit score, DTI ratio, and loan amount.
+   - Compare credit score distributions across approval classes.
+4. **Prepare features**
+   - Remove `Applicant_ID`.
+   - Encode `Education_Level` and `Loan_Approved` using `LabelEncoder`.
+   - Apply one-hot encoding to the remaining categorical feature columns, using `drop='first'`.
+5. **Explore correlations** between numeric features and the target.
+6. **Split and scale the data**
+   - 80% training data and 20% testing data.
+   - `random_state=42`.
+   - Standardize features using `StandardScaler`.
+7. **Train and evaluate classification models**
+   - Logistic Regression
+   - K-Nearest Neighbors (KNN, `n_neighbors=5`)
+   - Gaussian Naive Bayes
+
+## Model Results
+
+The following results are recorded in the updated notebook. Values are from its existing execution output.
+
+| Model | Precision | Recall | Accuracy | F1-score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.8727 | 0.7869 | **0.8947** | **0.8276** |
+| K-Nearest Neighbors | 0.7333 | 0.5410 | 0.7895 | 0.6226 |
+| Gaussian Naive Bayes | **0.8980** | 0.7213 | 0.8842 | 0.8000 |
+
+### Result summary
+
+- Logistic Regression has the highest accuracy and F1-score among the three models in the recorded results.
+- Gaussian Naive Bayes has the highest precision.
+- KNN has the lowest scores across the reported evaluation metrics.
+
+These are results from the current notebook run, not a guarantee of performance on new or unseen real-world applications.
 
 ## Requirements
-Install the libraries used by the notebook:
+
+Install the main Python libraries with:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 ```
 
-## How to Run
-1. Clone or download this repository.
-2. Obtain `loan_approval_data.csv` separately.
-3. Place the CSV beside `CreditWise.ipynb`.
-4. Install the required packages.
-5. Open and run the notebook in Jupyter Notebook, JupyterLab, or Google Colab.
+The notebook can also be opened and executed in Google Colab.
 
-## Important Note
-In the current notebook, imputation and categorical encoding are fitted before the train-test split. This can cause data leakage because preprocessing learns information from the full dataset, including the test set. For a more reliable evaluation, fit preprocessing only on the training data, preferably using a scikit-learn `Pipeline` and `ColumnTransformer`, then evaluate the models again.
+## How to Run
+
+### Google Colab
+
+1. Upload `CreditWise (3).ipynb` to Google Colab.
+2. Upload `loan_approval_data.csv` to the Colab working directory, or mount Google Drive and update the CSV path accordingly.
+3. Run the notebook cells from top to bottom.
+
+### Local Jupyter
+
+1. Clone or download this repository.
+2. Install the requirements listed above.
+3. Place `loan_approval_data.csv` beside the notebook.
+4. Open the notebook in Jupyter and run all cells.
+
+## Important Notes and Limitations
+
+- The notebook currently performs imputation and one-hot encoding before the train-test split. This means preprocessing statistics and category information are learned using the full dataset, including the test portion. For a more reliable evaluation, preprocessing should be fitted only on the training data, ideally using a Scikit-learn `Pipeline` and `ColumnTransformer`.
+- The reported metrics depend on the dataset and the particular train-test split. Further validation, cross-validation, and testing on independent data would be needed before considering real-world use.
+- This is an educational machine learning project. It should not be used to make actual lending or credit decisions. Such decisions require careful validation, fairness assessment, explainability, privacy safeguards, and regulatory review.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Google Colab / Jupyter Notebook
