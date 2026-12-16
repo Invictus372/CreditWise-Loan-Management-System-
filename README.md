@@ -6,16 +6,24 @@ The project is implemented in a Google Colab/Jupyter Notebook using Python. It c
 
 ## Project Structure
 
- CreditWise-Loan-Management-System/
+The repository is organized as follows:
+
+```text
+CreditWise-Loan-Management-System/
 │
 ├── dataset/
 │   └── loan_approval_data.csv
 │
 ├── .gitignore
 ├── CreditWise.ipynb
-└── README.md 
+└── README.md
+```
 
-Keep `loan_approval_data.csv` in the same directory as the notebook. The updated notebook loads it directly from the project root:
+### Dataset Path
+
+Keep `loan_approval_data.csv` inside the `dataset` folder in the project directory.
+
+The notebook loads the dataset using the following relative path:
 
 ```python
 df = pd.read_csv("dataset/loan_approval_data.csv")
