@@ -6,17 +6,19 @@ The project is implemented in a Google Colab/Jupyter Notebook using Python. It c
 
 ## Project Structure
 
-```text
-CreditWise/
+``` CreditWise-Loan-Management-System/
+│
+├── dataset/
+│   └── loan_approval_data.csv
+│
+├── .gitignore
 ├── CreditWise.ipynb
-├── loan_approval_data.csv
-└── README.md
-```
+└── README.md ```
 
 Keep `loan_approval_data.csv` in the same directory as the notebook. The updated notebook loads it directly from the project root:
 
 ```python
-df = pd.read_csv("loan_approval_data.csv")
+df = pd.read_csv("dataset/loan_approval_data.csv")
 ```
 
 ## Dataset
@@ -92,7 +94,7 @@ The notebook can also be opened and executed in Google Colab.
 
 ### Google Colab
 
-1. Upload `CreditWise (3).ipynb` to Google Colab.
+1. Upload `CreditWise.ipynb` to Google Colab.
 2. Upload `loan_approval_data.csv` to the Colab working directory, or mount Google Drive and update the CSV path accordingly.
 3. Run the notebook cells from top to bottom.
 
