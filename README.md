@@ -6,14 +6,14 @@ The project is implemented in a Google Colab/Jupyter Notebook using Python. It c
 
 ## Project Structure
 
-``` CreditWise-Loan-Management-System/
+ CreditWise-Loan-Management-System/
 │
 ├── dataset/
 │   └── loan_approval_data.csv
 │
 ├── .gitignore
 ├── CreditWise.ipynb
-└── README.md ```
+└── README.md 
 
 Keep `loan_approval_data.csv` in the same directory as the notebook. The updated notebook loads it directly from the project root:
 
